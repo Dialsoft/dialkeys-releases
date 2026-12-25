@@ -1,0 +1,60 @@
+DIALKEYS  Console Arrow Keys for The Major BBS v10          Install Guide  v1.0.1
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+
+DIALKEYS makes these keys work in the BBS's console window: the separate
+arrow keys, Home, End, PgUp, PgDn, Insert, Delete, F11 and F12.
+
+WHAT WAS WRONG
+Windows sends a special key as two codes.  For the number pad and F1 to F10
+the first code is 0.  For the separate arrow keys it is 224 (hex E0).  The
+BBS only knows the 0, so it took an arrow key for two typed characters.
+On the Account page those characters even started an edit in the field you
+were on, and from then on the number pad arrows did not move either.
+
+INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALKEYS-v1.0.1-Setup.exe.  Windows may say "Windows
+   protected your PC" because the file is new and unsigned: click "More
+   info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.  DIALKEYS loads by itself: no menu page, no settings.
+
+ZIP
+Shut the BBS down, unzip DIALKEYS-v1.0.1.zip into C:\BBSV10 keeping the
+folders, and start the BBS.
+
+CHECK IT LOADED
+The audit trail shows DIALKEYS LOADED at every start.  DIALKEYS OFF means
+this server reads its keys in a way DIALKEYS does not know; then it changes
+nothing.
+
+WHAT GETS INSTALLED
+    C:\BBSV10\DIALKEYS.DLL   the module
+    C:\BBSV10\DIALKEYS.MDF   module definition
+    C:\BBSV10\DIALKEYS\      this guide, release notes, uninstaller
+Setup also adds one entry to Windows Settings > Apps.
+
+HOW IT WORKS
+While the BBS runs, DIALKEYS stands between the BBS and the Windows routine
+that reads the console keyboard, and turns the 224 of a special key into the
+0 the BBS expects.  WGSERVER.EXE on disk is not changed.  Callers are not
+affected: their keys do not pass through the console.
+
+GOOD TO KNOW
+A typed character with code 224 is passed on as it is, unless another key is
+already waiting behind it.
+
+UNINSTALL
+Shut the BBS down, then use Windows Settings > Apps, or run
+C:\BBSV10\DIALKEYS\DIALUNIN.EXE.
+
+SOURCES
+    The Major BBS v10 module SDK and Server Developer's Guide (chapter 7,
+      "Keyboard Input: getchc()")
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    Microsoft C runtime reference, _getch and _kbhit
+
+CREDITS
+    Marc (Dialsoft)          found the fault, live board for testing
+    Claude (Anthropic AI)    diagnosis, code, builds and tests
